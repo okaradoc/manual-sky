@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Manual Comercial de Atendimento da Recepcao - SKYFIT Santa Isabel. Respostas prontas, planos, procedimento de cancelamento e scripts para leads.">
+<meta name="theme-color" content="#14295E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%85%3C/text%3E%3C/svg%3E">
+<title>Manual da Recepção SKY</title>
+<style>
+  :root{
+    --ground:#F4F6FA;
+    --surface:#FFFFFF;
+    --surface-2:#EDF0F7;
+    --ink:#0E1A33;
+    --muted:#5A6683;
+    --hair:#D8DEEA;
+    --navy:#14295E;
+    --navy-soft:#E7ECF7;
+    --crimson:#C21C40;
+    --crimson-soft:#FBEAEE;
+    --good:#12693F;
+    --good-soft:#E5F2EA;
+    --on-navy:#FFFFFF;
+    --shadow:0 1px 2px rgba(14,26,51,.06), 0 8px 24px rgba(14,26,51,.06);
+    --display:"Bahnschrift","Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;
+    --body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    --maxw:62rem;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#0A101F;
+      --surface:#111A2D;
+      --surface-2:#18233A;
+      --ink:#E7ECF7;
+      --muted:#96A2BE;
+      --hair:#25324D;
+      --navy:#4C74C9;
+      --navy-soft:#182644;
+      --crimson:#F4566F;
+      --crimson-soft:#2C1622;
+      --good:#59C08C;
+      --good-soft:#12261D;
+      --on-navy:#FFFFFF;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0A101F;
+    --surface:#111A2D;
+    --surface-2:#18233A;
+    --ink:#E7ECF7;
+    --muted:#96A2BE;
+    --hair:#25324D;
+    --navy:#4C74C9;
+    --navy-soft:#182644;
+    --crimson:#F4566F;
+    --crimson-soft:#2C1622;
+    --good:#59C08C;
+    --good-soft:#12261D;
+    --on-navy:#FFFFFF;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;letter-spacing:.01em}
+
+  /* ---------- topo ---------- */
+  .masthead{
+    background:#14295E;
+    color:#fff;
+    padding:2.4rem 1.5rem 2rem;
+  }
+  :root[data-theme="dark"] .masthead,
+  :root:not([data-theme="light"]) .masthead{background:#0F1F49}
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]) .masthead{background:#14295E}
+  }
+  .masthead-in{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;gap:1.1rem}
+  .lockup{display:flex;align-items:baseline;gap:.12em;font-family:var(--display);font-size:2rem;line-height:1;letter-spacing:.02em}
+  .lockup .sky{color:#fff}
+  .lockup .fit{color:#F4566F;font-style:italic;transform:skewX(-8deg);display:inline-block}
+  .masthead h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.02;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+  .masthead p{margin:0;color:#C3CEE8;max-width:52ch}
+  .kicker{
+    font-family:var(--display);text-transform:uppercase;letter-spacing:.18em;
+    font-size:.72rem;color:#93A8D6;
+  }
+
+  /* ---------- barra de busca ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--surface);
+    border-bottom:1px solid var(--hair);
+    padding:.7rem 1.5rem;
+  }
+  .toolbar-in{max-width:var(--maxw);margin:0 auto;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+  .search{
+    flex:1 1 18rem;
+    display:flex;align-items:center;gap:.55rem;
+    background:var(--surface-2);
+    border:1px solid var(--hair);
+    border-radius:.4rem;
+    padding:.5rem .7rem;
+  }
+  .search input{
+    flex:1;border:0;background:transparent;color:var(--ink);
+    font-family:var(--body);font-size:.95rem;outline:none;min-width:6rem;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
+  .search-icon{color:var(--muted);font-size:.9rem}
+  .hint{font-size:.8rem;color:var(--muted)}
+  .no-hits{display:none;max-width:var(--maxw);margin:2rem auto;padding:0 1.5rem;color:var(--muted)}
+  body.filtering .no-hits.show{display:block}
+
+  /* ---------- estrutura ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:2.5rem 1.5rem 5rem;display:grid;gap:2.5rem}
+  .layout{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start}
+  @media (min-width:64rem){
+    .layout{grid-template-columns:14rem 1fr;gap:3rem}
+    .toc{position:sticky;top:4.6rem}
+  }
+  .toc{
+    border-top:2px solid var(--ink);
+    padding-top:.8rem;
+    display:flex;flex-direction:column;gap:.1rem;
+    font-size:.88rem;
+  }
+  .toc-title{font-family:var(--display);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--muted);margin-bottom:.5rem}
+  .toc a{
+    color:var(--muted);text-decoration:none;padding:.2rem 0;
+    border-bottom:1px solid transparent;
+  }
+  .toc a:hover,.toc a:focus-visible{color:var(--ink);border-bottom-color:var(--navy)}
+
+  section{display:grid;gap:1.25rem;scroll-margin-top:5rem}
+  .sec-head{display:grid;gap:.35rem;border-top:2px solid var(--ink);padding-top:.9rem}
+  .sec-head h2{font-size:clamp(1.4rem,3.2vw,1.85rem);text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+  .sec-head p{margin:0;color:var(--muted);max-width:62ch}
+  .eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;color:var(--crimson)}
+
+  p,li{max-width:68ch;overflow-wrap:break-word}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--hair);
+    border-radius:.5rem;
+    padding:1.25rem 1.35rem 1.4rem;
+    box-shadow:var(--shadow);
+    display:grid;gap:1rem;
+  }
+  .card-head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+  .num{
+    font-family:var(--display);font-size:.85rem;letter-spacing:.02em;
+    background:var(--navy);color:var(--on-navy);
+    min-width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:.3rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .card-head h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+  .label{
+    font-family:var(--display);text-transform:uppercase;letter-spacing:.15em;
+    font-size:.68rem;color:var(--muted);display:block;margin-bottom:.35rem;
+  }
+  .block{border-top:1px solid var(--hair);padding-top:.85rem}
+  .block > p{margin:0}
+  .grid{display:grid;gap:1.25rem}
+  @media (min-width:52rem){ .grid.two{grid-template-columns:1fr 1fr} }
+
+  /* ---------- balões de mensagem ---------- */
+  .msg{
+    position:relative;
+    background:var(--navy-soft);
+    border:1px solid var(--hair);
+    border-radius:.15rem .55rem .55rem .55rem;
+    padding:.85rem 1rem .85rem 1rem;
+    display:grid;gap:.6rem;
+  }
+  .msg p{margin:0;max-width:62ch}
+  .msg p + p{margin-top:.55rem}
+  .msg-foot{display:flex;justify-content:flex-end}
+  .copy{
+    font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.66rem;
+    background:var(--navy);color:var(--on-navy);
+    border:0;border-radius:.25rem;padding:.35rem .7rem;cursor:pointer;
+  }
+  .copy:hover{filter:brightness(1.12)}
+  .copy:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+  .copy.done{background:var(--good)}
+  .fill{
+    background:var(--crimson-soft);
+    color:var(--crimson);
+    border-radius:.2rem;padding:0 .25rem;font-weight:600;
+    white-space:nowrap;
+  }
+
+  /* ---------- diálogos de exemplo ---------- */
+  .dialog{display:grid;gap:.55rem}
+  .line{display:grid;gap:.18rem;padding:.6rem .85rem;border-radius:.45rem;max-width:100%}
+  .line .who{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:.66rem;color:var(--muted)}
+  .line.cliente{background:var(--surface-2);border-radius:.15rem .45rem .45rem .45rem}
+  .line.recep{background:var(--navy-soft);border-radius:.45rem .45rem .15rem .45rem}
+  .line p{margin:0}
+
+  /* ---------- listas de regra ---------- */
+  .rules{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+  .rules li{position:relative;padding-left:1.65rem;max-width:70ch}
+  .rules li::before{
+    position:absolute;left:0;top:0;
+    content:"✕";color:var(--crimson);font-weight:700;line-height:1.55;
+  }
+  .rules.ok li::before{content:"✓";color:var(--good)}
+  .rules.ord{counter-reset:r}
+  .rules.ord li::before{
+    counter-increment:r;content:counter(r);
+    font-family:var(--display);color:var(--navy);font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- destaque / regra de ouro ---------- */
+  .pull{
+    background:var(--navy);color:var(--on-navy);
+    border-radius:.5rem;padding:1.5rem 1.6rem;
+    display:grid;gap:.5rem;
+  }
+  .pull p{margin:0;color:#fff;max-width:58ch}
+  .pull .big{font-family:var(--display);font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+  .pull .sub{color:#C3CEE8}
+
+  .note{
+    background:var(--crimson-soft);
+    border:1px solid var(--hair);
+    border-radius:.5rem;padding:1rem 1.1rem;
+    display:grid;gap:.4rem;
+  }
+  .note .label{color:var(--crimson)}
+  .note p{margin:0}
+
+  /* ---------- fluxo ---------- */
+  .flow{display:grid;gap:.75rem}
+  @media (min-width:60rem){ .flow{grid-template-columns:repeat(6,1fr)} }
+  .step{
+    background:var(--surface);border:1px solid var(--hair);border-radius:.5rem;
+    padding:.9rem .95rem;display:grid;gap:.3rem;align-content:start;box-shadow:var(--shadow);
+  }
+  .step .n{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--crimson);font-variant-numeric:tabular-nums}
+  .step strong{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:.92rem}
+  .step span{font-size:.85rem;color:var(--muted);line-height:1.45}
+
+  /* ---------- tabela tom de voz ---------- */
+  .tone{display:grid;gap:1rem}
+  @media (min-width:52rem){ .tone{grid-template-columns:1fr 1fr} }
+  .tone-col{background:var(--surface);border:1px solid var(--hair);border-radius:.5rem;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+  .tone-col h4{font-size:.95rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+  .tone-col.bad h4{color:var(--crimson)}
+  .tone-col.good h4{color:var(--good)}
+  .tone-col ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+  .tone-col li{font-size:.95rem}
+
+  /* ---------- bolso ---------- */
+  .pocket{display:grid;gap:.7rem}
+  .pocket .msg{background:var(--surface);}
+  .pocket .msg .use{font-size:.8rem;color:var(--muted)}
+
+  .ficha{display:grid;gap:.5rem}
+  .ficha .row{display:grid;gap:.15rem;border-bottom:1px dashed var(--hair);padding-bottom:.5rem}
+  .ficha .row span{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;color:var(--muted)}
+  .ficha .row p{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+  .ficha .row .branco{min-height:1.15rem}
+  .ficha .row.feito{background:var(--surface-2);border-radius:.3rem;padding:.5rem .65rem;border-bottom:0}
+
+  footer{
+    border-top:1px solid var(--hair);
+    max-width:var(--maxw);margin:0 auto;padding:2rem 1.5rem 3rem;
+    color:var(--muted);font-size:.85rem;
+  }
+
+  /* ---------- planos ---------- */
+  .planos{display:grid;gap:1rem}
+  @media (min-width:52rem){ .planos{grid-template-columns:repeat(3,1fr)} }
+  .card.plano{padding:1.15rem 1.2rem 1.3rem;gap:.7rem;align-content:start}
+  .card.plano .tipo{font-family:var(--display);text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;color:var(--crimson);margin:0}
+  .card.plano h3{font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em;margin-top:-.4rem}
+  .card.plano .preco{font-family:var(--display);font-size:2.05rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em;margin:0}
+  .card.plano .preco em{font-style:normal;font-size:.95rem;color:var(--muted);font-family:var(--body);letter-spacing:0;white-space:nowrap}
+  .card.plano .sub{font-size:.82rem;color:var(--muted);margin:0}
+  .card.plano ul{list-style:none;margin:0;padding:.75rem 0 0;display:grid;gap:.38rem;font-size:.88rem;border-top:1px solid var(--hair)}
+  .card.plano li{display:grid;grid-template-columns:.95rem 1fr;gap:.5rem;max-width:none}
+  .card.plano li::before{content:"\2713";color:var(--crimson);font-weight:700;line-height:1.5}
+  .card.plano.destaque{border:2px solid var(--crimson)}
+  .tag{display:inline-block;font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;background:var(--crimson);color:#fff;padding:.2rem .5rem;border-radius:.2rem;margin-left:.35rem}
+  .mods{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0;list-style:none}
+  .mods li{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;background:var(--surface-2);border:1px solid var(--hair);border-radius:.25rem;padding:.3rem .6rem;max-width:none}
+
+  [hidden]{display:none !important}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
+
+  @media print{
+    .toolbar,.toc{display:none}
+    body{background:#fff;color:#000}
+    .card,.step,.tone-col{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid-page}
+  }
+</style>
+
+<style>
+  /* ajustes exclusivos da versao publicada */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media (max-width:52rem){
+    .masthead{padding:1.8rem 1.1rem 1.6rem}
+    .toolbar{padding:.6rem 1.1rem}
+    .wrap{padding:1.8rem 1.1rem 4rem}
+    .hint{display:none}
+  }
+</style>
+</head>
+<body>
+
+
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="lockup"><span class="sky">SKY</span><span class="fit">FIT</span></div>
+    <div>
+      <p class="kicker">Documento interno de treinamento &middot; Unidade Santa Isabel</p>
+      <h1>Manual Comercial de Atendimento da Recepção</h1>
+    </div>
+    <p>Para consultar durante o atendimento. Você não precisa saber tudo de cor, precisa saber acolher, identificar o assunto, responder o que sabe e encaminhar o que não sabe.</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <label class="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="busca" type="search" placeholder="Buscar assunto: cancelamento, segunda via, valor, gerente..." aria-label="Buscar assunto no manual">
+    </label>
+    <span class="hint">Clique em <strong>Copiar</strong> em qualquer mensagem para colar no WhatsApp.</span>
+  </div>
+</div>
+
+<div class="no-hits" id="semResultado">Nenhum assunto encontrado com esse termo. Tente uma palavra mais simples, por exemplo "pagamento", "contrato" ou "gerente".</div>
+
+<div class="wrap">
+
+  <div class="note">
+    <span class="label">Antes de usar</span>
+    <p>Os planos e valores da unidade Santa Isabel já estão preenchidos na seção <a href="#planos">Planos e valores</a>. O que ainda aparece <span class="fill">[entre colchetes]</span> deve ser trocado pela informação real (nome do cliente, horário, endereço, prazo confirmado). Nunca preencha um colchete com um palpite. Se não souber o dado, use a resposta de encaminhamento.</p>
+  </div>
+
+  <div class="layout">
+
+    <nav class="toc" aria-label="Índice do manual">
+      <p class="toc-title">Índice</p>
+      <a href="#regras">Regras de ouro</a>
+      <a href="#tom">Tom de voz</a>
+      <a href="#fluxo">Fluxo rápido</a>
+      <a href="#planos">Planos e valores</a>
+      <a href="#cancelamento">Cancelamento</a>
+      <a href="#assuntos">Guia de assuntos (1 a 20)</a>
+      <a href="#nao-sei">Quando não sei responder</a>
+      <a href="#jacqueline">Quando acionar a Jacqueline</a>
+      <a href="#nao-fazer">O que NÃO fazer</a>
+      <a href="#exemplos">Exemplos práticos</a>
+      <a href="#leads">Atendimento a leads</a>
+      <a href="#registro">Como registrar</a>
+      <a href="#bolso">Manual de bolso</a>
+      <a href="#ficha">Ficha da unidade</a>
+    </nav>
+
+    <main class="wrap" style="padding:0;gap:3.25rem;max-width:none">
+
+      <!-- ================= REGRAS ================= -->
+      <section id="regras">
+        <div class="sec-head">
+          <p class="eyebrow">Base de tudo</p>
+          <h2>As três regras de ouro</h2>
+        </div>
+
+        <div class="pull">
+          <p class="big">1. Se existe um procedimento definido, siga o procedimento.</p>
+          <p class="big">2. Se não souber, encaminhe ao setor responsável.</p>
+          <p class="big">3. A gerente é acionada apenas quando realmente necessário.</p>
+          <p class="sub">Nenhum cliente pode sair de uma conversa sem saber o que vai acontecer depois. Encaminhar não é empurrar, é dar o próximo passo com segurança.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>O que você nunca faz</h3></div>
+          <ul class="rules">
+            <li>Inventar resposta para não ficar em silêncio.</li>
+            <li>Prometer prazo que ninguém confirmou.</li>
+            <li>Passar informação que você não tem certeza absoluta.</li>
+            <li>Tentar resolver assunto que pertence a outro setor.</li>
+          </ul>
+          <div class="block">
+            <span class="label">A frase que resolve 80% dos casos</span>
+            <div class="msg">
+              <p>Entendo. Vou encaminhar sua solicitação para o setor responsável e, assim que possível, retornaremos para você.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TOM DE VOZ ================= -->
+      <section id="tom">
+        <div class="sec-head">
+          <p class="eyebrow">Como falar</p>
+          <h2>Tom de voz</h2>
+          <p>Educada, acolhedora, profissional, objetiva e segura. Sem excesso de explicação e sem soar robótica. O cliente precisa sentir que está em boas mãos, mesmo quando a resposta ainda não existe.</p>
+        </div>
+
+        <div class="tone">
+          <div class="tone-col bad">
+            <h4>Nunca diga</h4>
+            <ul>
+              <li>"Não sei."</li>
+              <li>"Não tenho essa informação."</li>
+              <li>"Vou perguntar para a Jacqueline."</li>
+              <li>"Não posso resolver."</li>
+              <li>"Você precisa falar com outra pessoa."</li>
+              <li>"Acho que é assim, mas não tenho certeza."</li>
+              <li>"O sistema aqui vive dando problema."</li>
+            </ul>
+          </div>
+          <div class="tone-col good">
+            <h4>Diga assim</h4>
+            <ul>
+              <li>"Entendo. Vou verificar com o setor responsável e já te retorno."</li>
+              <li>"Já registrei sua solicitação e encaminhei agora."</li>
+              <li>"Para te passar a informação correta, vou confirmar com o responsável."</li>
+              <li>"Sua solicitação está em análise, assim que tiver a posição te aviso por aqui."</li>
+              <li>"Vou te orientar sobre o que já consigo agora e o restante confirmo para você."</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Três ajustes que mudam tudo</h3></div>
+          <ul class="rules ok">
+            <li>Chame o cliente pelo nome logo na primeira frase.</li>
+            <li>Confirme que entendeu antes de encaminhar, isso evita retrabalho e mostra atenção.</li>
+            <li>Sempre termine dizendo o que acontece depois, mesmo que seja só "assim que tiver retorno, te aviso por aqui".</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= FLUXO ================= -->
+      <section id="fluxo">
+        <div class="sec-head">
+          <p class="eyebrow">Ordem dos passos</p>
+          <h2>Fluxo rápido de atendimento</h2>
+          <p>Vale para WhatsApp, telefone e balcão. Sempre nessa ordem.</p>
+        </div>
+        <div class="flow">
+          <div class="step"><span class="n">1</span><strong>Ouvir</strong><span>Deixe o cliente terminar. Não interrompa nem já responda por dedução.</span></div>
+          <div class="step"><span class="n">2</span><strong>Identificar</strong><span>De que assunto se trata? Financeiro, contrato, agenda, reclamação, novo cliente?</span></div>
+          <div class="step"><span class="n">3</span><strong>Verificar</strong><span>Isso está no manual? Existe resposta padrão? Eu consigo resolver aqui?</span></div>
+          <div class="step"><span class="n">4</span><strong>Encaminhar</strong><span>Se não consegue resolver, encaminhe ao setor responsável com calma e segurança.</span></div>
+          <div class="step"><span class="n">5</span><strong>Registrar</strong><span>Nome, telefone, assunto, o que o cliente pediu, data e para quem foi.</span></div>
+          <div class="step"><span class="n">6</span><strong>Acompanhar</strong><span>Cliente sem retorno é problema da recepção. Cobre o setor antes que ele cobre você.</span></div>
+        </div>
+      </section>
+
+      <!-- ================= PLANOS ================= -->
+      <section id="planos">
+        <div class="sec-head">
+          <p class="eyebrow">Informação oficial</p>
+          <h2>Planos e valores</h2>
+          <p>Esta é a tabela vigente da unidade Santa Isabel. Pode informar com total segurança, é material oficial e divulgado publicamente. Nunca cite valor diferente do que está aqui.</p>
+        </div>
+
+        <div class="planos">
+
+          <article class="card plano">
+            <p class="tipo">Recorrente</p>
+            <h3>SKY</h3>
+            <p class="preco">R$ 139,90 <em>/ mês</em></p>
+            <p class="sub">Você cadastra um cartão de crédito e o débito cai automaticamente todo mês.</p>
+            <p class="sub"><strong>Cancelamento:</strong> quando quiser, avisando 30 dias antes. Sem multa, e ainda treina ou transfere esses 30 dias.</p>
+            <ul>
+              <li>Avaliação física trimestral</li>
+              <li>Treino personalizado</li>
+              <li>Aulas coletivas</li>
+              <li>Acesso livre a todas as modalidades</li>
+              <li>SkyDance, SkyBox e SkyCardio</li>
+              <li>Acesso a todas as unidades da rede SKYFIT</li>
+            </ul>
+          </article>
+
+          <article class="card plano destaque">
+            <p class="tipo">Anual <span class="tag">Melhor custo</span></p>
+            <h3>Águia</h3>
+            <p class="preco">12x R$ 119,90</p>
+            <p class="sub">Total de R$ 1.438,80. É o menor valor por mês da tabela.</p>
+            <p class="sub"><strong>Cancelamento:</strong> antes do fim do período, multa de 20% sobre o que falta.</p>
+            <ul>
+              <li>Avaliação física trimestral</li>
+              <li>Treino personalizado</li>
+              <li>Aulas coletivas</li>
+              <li>Acesso livre a todas as modalidades</li>
+              <li>SkyDance, SkyBox e SkyCardio</li>
+            </ul>
+          </article>
+
+          <article class="card plano">
+            <p class="tipo">Mensal</p>
+            <h3>Prime</h3>
+            <p class="preco">R$ 159,90 <em>/ mês</em></p>
+            <p class="sub">Paga como preferir, sem precisar cadastrar cartão.</p>
+            <p class="sub"><strong>Sem vínculo:</strong> paga e treina. Não tem aviso prévio nem multa.</p>
+            <ul>
+              <li>Avaliação física trimestral</li>
+              <li>Treino personalizado</li>
+              <li>Aulas coletivas</li>
+              <li>Acesso livre a todas as modalidades</li>
+              <li>SkyDance, SkyBox e SkyCardio</li>
+              <li>Acesso a todas as unidades da rede SKYFIT</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>O que está incluso em todos os planos</h3></div>
+          <ul class="mods">
+            <li>Musculação</li>
+            <li>Sky Dance</li>
+            <li>Sky Cardio</li>
+            <li>Sky Box</li>
+          </ul>
+          <div class="block">
+            <p>Todos os planos dão <strong>acesso livre a todas as modalidades</strong>, mais <strong>avaliação física trimestral</strong> e <strong>treino personalizado</strong>. Os planos SKY Recorrente e Prime incluem também <strong>acesso a todas as unidades da rede SKYFIT</strong>.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Argumentos prontos para usar</h3></div>
+          <ul class="rules ok">
+            <li>O Águia Anual sai <strong>R$ 20 mais barato por mês</strong> que o SKY Recorrente, uma economia de R$ 240 no ano.</li>
+            <li>Comparado ao Prime Mensal, o Águia economiza <strong>R$ 40 por mês</strong>, R$ 480 no ano.</li>
+            <li>R$ 119,90 por mês dá <strong>menos de R$ 4 por dia</strong>, com acesso livre a quatro modalidades.</li>
+            <li>Quem treina em mais de um bairro se beneficia do <strong>acesso a todas as unidades da rede</strong>, presente no SKY Recorrente e no Prime.</li>
+            <li>Ninguém paga a mais por modalidade, musculação, dance, cardio e box já estão inclusos.</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <span class="label">Sobre planos, nunca faça isso</span>
+          <p>Não crie condição especial, não prometa desconto e não combine forma de pagamento diferente da tabela. A diferença entre SKY Recorrente e Prime Mensal é <strong>só a forma de pagamento</strong>, os benefícios são os mesmos: no Recorrente o cartão fica cadastrado e o débito é automático, no Prime o cliente paga como preferir e não fica com vínculo nenhum. Regras de cancelamento estão na seção <a href="#cancelamento">Cancelamento</a>.</p>
+        </div>
+      </section>
+
+      <!-- ================= CANCELAMENTO ================= -->
+      <section id="cancelamento">
+        <div class="sec-head">
+          <p class="eyebrow">Procedimento da recepção</p>
+          <h2>Cancelamento</h2>
+          <p>Este é o único assunto do manual em que a recepção <strong>executa</strong> e não encaminha. Existe um termo assinado e a recepcionista que faz o cancelamento fica como responsável no documento. Por isso o procedimento é seguido inteiro, sempre.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>A regra muda conforme o plano</h3></div>
+          <ul class="rules ok">
+            <li><strong>SKY Recorrente (R$ 139,90):</strong> pode cancelar quando quiser, avisando com 30 dias de antecedência. <strong>Não há multa</strong>, e esses 30 dias são o último período pago, ou seja, o cliente <strong>continua treinando normalmente até o fim</strong>. Se preferir, pode até <strong>transferir esse período para outra pessoa</strong>.</li>
+            <li><strong>Águia Anual (12x R$ 119,90):</strong> cancelamento antes do fim do período tem <strong>multa de 20% sobre o período restante</strong>.</li>
+            <li><strong>Prime Mensal (R$ 159,90):</strong> <strong>não tem vínculo</strong>. A pessoa paga e treina, então não existe aviso prévio, termo nem multa. Se ela avisar que não vai continuar, registre o motivo, agradeça e deixe a porta aberta.</li>
+          </ul>
+          <div class="block">
+            <p><strong>Primeira coisa que você faz é identificar o plano.</strong> Responder a regra errada para o plano errado é o pior erro possível nesse assunto, porque o cliente vai cobrar o que você falou.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Passo a passo</h3></div>
+          <ul class="rules ord">
+            <li>Confirme <strong>qual é o plano</strong> do cliente no sistema antes de falar qualquer regra.</li>
+            <li>Pergunte o motivo e registre com as palavras dele, sem interpretar.</li>
+            <li>Se o motivo for algo que a academia resolve (horário, treino, modalidade, dúvida sobre cobrança), ofereça a solução. Se ele quiser cancelar mesmo assim, siga em frente sem insistir.</li>
+            <li>Informe a regra do plano dele com clareza, sem rodeio e sem prometer exceção.</li>
+            <li>Marque o cancelamento <strong>presencial</strong>, porque o termo precisa ser assinado.</li>
+            <li>Preencha o termo, colha a assinatura do cliente e <strong>assine como responsável</strong>.</li>
+            <li>Registre tudo: nome, plano, data do aviso, data do cancelamento, motivo e quem atendeu.</li>
+          </ul>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head"><h3>Quando pode ser por e-mail</h3></div>
+            <p>O presencial existe por causa da assinatura do termo. Em casos excepcionais e reais, como cliente que <strong>mudou de cidade</strong> ou tem impedimento que o impede de comparecer, o cancelamento pode ser feito por e-mail.</p>
+            <ul class="rules ok">
+              <li>Confirme o motivo do impedimento antes de liberar essa via.</li>
+              <li>Use sempre o e-mail oficial <strong>santaisabel@skyfitacademias.com.br</strong>, nunca contato pessoal.</li>
+              <li>Só considere concluído quando o termo assinado voltar e você confirmar o recebimento para o cliente.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Sobre a multa do anual</h3></div>
+            <p>Você <strong>pode explicar a regra</strong>: são 20% sobre o valor que ainda falta do período contratado. O que você <strong>não</strong> faz é calcular de cabeça e soltar um número.</p>
+            <p>Confira o valor no sistema ou com o financeiro antes de informar. Exemplo de como a conta funciona: se faltam 5 parcelas de R$ 119,90, o restante é R$ 599,50 e a multa de 20% fica em R$ 119,90.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>O período que sobra pode ser transferido</h3></div>
+          <p>Depois do aviso de cancelamento do SKY Recorrente, os 30 dias que ainda estão pagos <strong>podem ser passados para outra pessoa</strong>. Na prática, o cliente pode dar o mês para um amigo ou familiar, ou até vender. A única condição é que <strong>quem recebe não pode já ser aluno da SKY</strong>.</p>
+          <ul class="rules ok">
+            <li>Confira no sistema se a pessoa indicada já é aluna antes de confirmar a transferência.</li>
+            <li>Registre nome e telefone de quem vai usar o período e a data em que ele termina.</li>
+            <li>Ofereça a transferência você mesma, sem esperar o cliente perguntar. Isso fecha o cancelamento em clima bom e evita reclamação.</li>
+          </ul>
+          <div class="block">
+            <span class="label">Isso é oportunidade comercial, não só cortesia</span>
+            <p>Quem recebe o período entra treinando sem pagar nada e <strong>é um lead quente</strong>. Trate como lead desde o primeiro dia: anote o contato, acompanhe a frequência e ofereça um plano <strong>antes</strong> do período acabar, não depois.</p>
+          </div>
+
+          <div class="block">
+            <span class="label">Oferecendo a transferência no cancelamento</span>
+            <div class="msg">
+              <p>Ah, e mais uma coisa, <span class="fill">[Nome]</span>: esses 30 dias que já estão pagos você pode transferir para outra pessoa, desde que ela ainda não seja aluna aqui. Se quiser passar para um amigo ou alguém da família, é só me mandar o nome e o telefone que eu já deixo liberado.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="label">Convertendo quem recebeu o período</span>
+            <div class="msg">
+              <p>Oi, <span class="fill">[Nome]</span>, tudo bem? Vi que seu período aqui na SKY vai até <span class="fill">[data]</span>. Está curtindo os treinos? Se quiser continuar sem interrupção, eu já deixo tudo pronto para você. Temos mensal a partir de R$ 139,90 e o Águia Anual em 12x de R$ 119,90, com acesso livre a musculação, Sky Dance, Sky Cardio e Sky Box. Quer que eu te explique a diferença?</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="label">No cancelamento, nunca</span>
+          <p>Nunca dê baixa sem o termo assinado. Nunca prometa isenção ou redução de multa. Nunca informe valor de multa sem conferir. Nunca deixe o cliente sair achando que cancelou sem ter assinado nada. E nunca assine o termo por outra pessoa, a responsabilidade é de quem atendeu.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Respostas prontas</h3></div>
+
+          <div class="block">
+            <span class="label">Cliente do SKY Recorrente quer cancelar</span>
+            <div class="msg">
+              <p>Entendi, <span class="fill">[Nome]</span>. No SKY Recorrente você pode cancelar quando quiser, é só avisar com 30 dias de antecedência, e não tem multa nenhuma. Esses 30 dias são o período que você já está pagando, então você continua treinando normalmente até o fim. Posso te perguntar o motivo, só para eu registrar certinho? Para finalizar, preciso que você passe aqui na unidade para assinar o termo. Consigo te atender <span class="fill">[opção 1]</span> ou <span class="fill">[opção 2]</span>, qual fica melhor?</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="label">"Então vou pagar mais um mês sem usar?"</span>
+            <div class="msg">
+              <p>Não, <span class="fill">[Nome]</span>, pelo contrário. Esses 30 dias são justamente o período que você já está pagando, e ele segue liberado para você treinar normalmente. E se você não for usar, pode transferir para outra pessoa que ainda não seja aluna aqui, é só me passar o nome. Ou seja, o mês não se perde de jeito nenhum.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="label">Cliente do Prime Mensal avisando que vai parar</span>
+            <div class="msg">
+              <p>Tudo bem, <span class="fill">[Nome]</span>, obrigada por avisar. No Prime Mensal não existe vínculo, então não tem aviso prévio nem multa, você usa enquanto quiser. Posso te perguntar o motivo, só para eu registrar? E quando quiser voltar, é só me chamar por aqui que eu já deixo tudo pronto.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="label">Cliente do Águia Anual quer cancelar</span>
+            <div class="msg">
+              <p>Entendi, <span class="fill">[Nome]</span>. Seu plano é o Águia Anual, e nele o cancelamento antes do fim do período tem multa de 20% sobre o valor que ainda falta. Vou conferir o valor exato e já te passo certinho, para você decidir com a informação na mão. Posso te perguntar o motivo, só para eu registrar? O cancelamento é finalizado aqui na unidade, com a assinatura do termo.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="label">Cliente quer cancelar sem vir à unidade</span>
+            <div class="msg">
+              <p>Entendo, <span class="fill">[Nome]</span>. O cancelamento é feito presencialmente porque existe um termo para você assinar. Se tiver algum impedimento real, como mudança de cidade, a gente consegue resolver pelo e-mail <strong>santaisabel@skyfitacademias.com.br</strong>. Me conta qual é o seu caso que eu já te envio as orientações por lá.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="label">Cliente reclamando da multa</span>
+            <div class="msg">
+              <p>Eu entendo, <span class="fill">[Nome]</span>. Essa regra vale para o plano anual, que tem justamente o menor valor por mês por ser um período fechado. A multa é de 20% sobre as parcelas que faltam. Vou conferir o valor exato e te passo por aqui, aí você decide com tudo na mão.</p>
+              <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= ASSUNTOS ================= -->
+      <section id="assuntos">
+        <div class="sec-head">
+          <p class="eyebrow">Guia principal</p>
+          <h2>Os 20 assuntos que mais chegam</h2>
+          <p>Cada assunto tem o que fazer, a resposta pronta e o que dizer se o cliente insistir. Use a busca no topo para achar rápido.</p>
+        </div>
+
+        <div class="grid" id="listaAssuntos">
+
+          <!-- 1 -->
+          <article class="card">
+            <div class="card-head"><span class="num">01</span><h3>Cancelamento</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Aqui a recepção <strong>executa</strong>. Identifique o plano, informe a regra correta, colha a assinatura do termo presencialmente e assine como responsável. O procedimento completo, com as regras de cada plano e os scripts, está na seção <a href="#cancelamento">Cancelamento</a>. Nunca prometa isenção de multa e nunca dê baixa sem termo assinado.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>, tudo bem? Entendi seu pedido. Me confirma seu nome completo, por favor? Vou verificar aqui qual é o seu plano para te passar as condições exatas do cancelamento. Posso te perguntar o motivo também, só para eu registrar certinho?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Entendo perfeitamente, <span class="fill">[Nome]</span>. Já registrei seu pedido aqui. Para finalizar, preciso da sua assinatura no termo de cancelamento, então me diz o melhor dia para você passar na unidade que eu já deixo tudo preparado.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="card">
+            <div class="card-head"><span class="num">02</span><h3>Financeiro</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Você pode informar o que é público e fixo (formas de pagamento aceitas, dia de vencimento padrão, canais de atendimento). Você <strong>não</strong> informa saldo devedor, não confirma baixa de pagamento e não discute valores em aberto. Isso é do financeiro.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! Para te passar essa informação com precisão, vou encaminhar sua solicitação ao setor financeiro. Eles conseguem verificar direitinho e te orientar. Já estou registrando aqui e, assim que tiver o retorno, te aviso.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Eu entendo a urgência, <span class="fill">[Nome]</span>. Justamente para você não receber uma informação errada, quem confirma esse dado é o financeiro. Sua solicitação já está com eles e vou acompanhar de perto até te dar o retorno.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="card">
+            <div class="card-head"><span class="num">03</span><h3>Cobrança</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Cliente dizendo que foi cobrado indevidamente ou cobrado duas vezes. <strong>Nunca assuma o erro da empresa</strong> e nunca diga que "com certeza foi engano do sistema". Acolha, peça o comprovante ou o print, registre e encaminhe ao financeiro.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>, obrigada por avisar. Vou registrar sua solicitação e encaminhar ao setor financeiro para que verifiquem essa cobrança. Se você puder me enviar o comprovante ou o print, ajuda a acelerar a análise. Assim que tivermos a posição, retornamos para você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Compreendo, <span class="fill">[Nome]</span>, e sua reclamação está registrada. O setor financeiro está verificando e, havendo qualquer ajuste, eles mesmos vão te orientar sobre como será feito. Fico acompanhando aqui para te dar o retorno.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="card">
+            <div class="card-head"><span class="num">04</span><h3>Pagamento</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Você <strong>pode</strong> informar as formas de pagamento aceitas e onde pagar. Você <strong>não</strong> confirma se um pagamento caiu, não valida comprovante e não libera acesso por conta própria. Recebeu comprovante? Registre, confirme o recebimento ao cliente e encaminhe ao financeiro.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! Trabalhamos com <span class="fill">[formas de pagamento aceitas]</span>. Se já efetuou o pagamento, pode me enviar o comprovante por aqui que eu encaminho ao financeiro para a confirmação. Assim que estiver confirmado, te aviso.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Recebi seu comprovante, <span class="fill">[Nome]</span>, obrigada. A confirmação de baixa é feita pelo financeiro, já encaminhei e estou acompanhando. Assim que constar confirmado, te retorno por aqui.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="card">
+            <div class="card-head"><span class="num">05</span><h3>Segunda via</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Se você tem acesso ao sistema e o procedimento está liberado, <strong>gere e envie</strong>, isso é resolução direta e evita fila de solicitação. Se não tem acesso, ou se o documento tem valor em aberto ou renegociado, encaminhe ao financeiro. Nunca altere data de vencimento por conta própria.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Claro, <span class="fill">[Nome]</span>! Já estou providenciando a segunda via para você. Confirma para mim o nome completo e o <span class="fill">[CPF ou telefone do cadastro]</span>? Assim que estiver pronta, envio aqui mesmo por este contato.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Já está em andamento, <span class="fill">[Nome]</span>. Assim que a segunda via for emitida, envio por aqui para você. Pode ficar tranquilo que não vou esquecer.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="card">
+            <div class="card-head"><span class="num">06</span><h3>Negociação</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>A recepção <strong>nunca negocia, nunca dá desconto e nunca sugere valor</strong>, nem "por cima". Nem mesmo dizer "acho que dá para parcelar". Acolha sem julgamento, registre a intenção do cliente e encaminhe ao financeiro. Cliente que quer negociar é cliente que quer ficar, trate bem.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>, obrigada por procurar a gente. Vou registrar seu interesse em negociar e encaminhar ao setor financeiro, que é quem analisa as condições disponíveis para o seu caso. Assim que tiverem a proposta, retornamos para você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Entendo, <span class="fill">[Nome]</span>. As condições são definidas pelo setor financeiro, então prefiro não te adiantar um valor e correr o risco de te passar algo incorreto. Sua solicitação já está com eles e vou acompanhar para te dar o retorno.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="card">
+            <div class="card-head"><span class="num">07</span><h3>Contrato</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Você <strong>pode</strong> informar o que já está definido neste manual: forma de pagamento de cada plano, os 30 dias de aviso do SKY Recorrente e a multa de 20% do Águia Anual. Qualquer outra cláusula, renovação, transferência ou interpretação de contrato <strong>não se responde de memória</strong>, vai para o setor responsável.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! Para te responder exatamente conforme está no seu contrato, vou encaminhar sua dúvida ao setor responsável, que faz a verificação no documento e te orienta com precisão. Já registrei aqui e retornamos assim que possível.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Eu entendo, <span class="fill">[Nome]</span>. Como é uma informação contratual, prefiro que quem confirme seja o setor responsável, para você receber a orientação correta e por escrito. Já está encaminhado e acompanho até o retorno.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="card">
+            <div class="card-head"><span class="num">08</span><h3>Valores</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Você <strong>pode e deve</strong> informar a tabela vigente, ela é oficial e está na seção <a href="#planos">Planos e valores</a>. Nunca invente condição especial, nunca prometa desconto e nunca diga "deve estar por volta de". Valor errado gera reclamação depois.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>, tudo bem? Temos três opções: o SKY Recorrente por R$ 139,90 por mês, o Prime Mensal por R$ 159,90 por mês e o Águia Anual, que fica em 12x de R$ 119,90. Todos incluem avaliação física trimestral, treino personalizado, aulas coletivas e acesso livre a todas as modalidades, musculação, Sky Dance, Sky Cardio e Sky Box. Me conta rapidinho o que você está buscando que eu te indico o que faz mais sentido para o seu caso?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir por desconto</span>
+              <div class="msg">
+                <p>Os valores da tabela são esses, <span class="fill">[Nome]</span>. O que eu posso fazer é registrar seu interesse e encaminhar ao setor comercial para verificarem se há alguma condição disponível no momento. Assim que tiver retorno, te aviso por aqui.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="card">
+            <div class="card-head"><span class="num">09</span><h3>Alteração de cadastro</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Alteração simples (telefone, e-mail, endereço) a recepção <strong>registra normalmente</strong>. Alteração de titularidade, de CPF, de forma de cobrança ou de plano <strong>não</strong>, isso vai para o setor responsável. Sempre confirme os dados repetindo em voz alta ou por escrito antes de salvar.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Claro, <span class="fill">[Nome]</span>! Me envia por aqui os dados atualizados que eu já registro no seu cadastro. Só confirmando: <span class="fill">[repetir o dado novo]</span>, está correto assim?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se for alteração que você não faz</span>
+              <div class="msg">
+                <p>Entendi, <span class="fill">[Nome]</span>. Esse tipo de alteração é feita pelo setor responsável, então já registrei sua solicitação e encaminhei. Assim que for atualizado, te confirmo por aqui.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="card">
+            <div class="card-head"><span class="num">10</span><h3>Agendamento</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Agendar é função da recepção, faça com segurança. Ofereça <strong>duas opções de horário</strong> em vez de perguntar "que dia você quer", isso fecha muito mais rápido. Confirme sempre por escrito e registre na agenda na hora, nunca "depois eu lanço".</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Perfeito, <span class="fill">[Nome]</span>! Tenho <span class="fill">[dia e horário 1]</span> ou <span class="fill">[dia e horário 2]</span>. Qual fica melhor para você?</p>
+                <p>Agendado, <span class="fill">[Nome]</span>! Fica confirmado para <span class="fill">[dia e horário]</span>, aqui na <span class="fill">[endereço da unidade]</span>. Qualquer imprevisto, é só me avisar por aqui.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se não houver horário disponível</span>
+              <div class="msg">
+                <p>Nesse horário a agenda já está preenchida, <span class="fill">[Nome]</span>. Consigo te encaixar em <span class="fill">[alternativa mais próxima]</span>. Fica bom para você? Se preferir, deixo seu nome na lista e te aviso assim que abrir uma vaga no horário que você queria.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="card">
+            <div class="card-head"><span class="num">11</span><h3>Remarcação</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Remarcar é função da recepção. Nunca demonstre irritação com remarcação, mesmo que seja a terceira vez. <strong>Sempre remarque na mesma conversa</strong>, não deixe o cliente sem data nova, porque cliente sem data marcada é cliente perdido.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Sem problema nenhum, <span class="fill">[Nome]</span>! Já liberei seu horário. Consigo remarcar para <span class="fill">[opção 1]</span> ou <span class="fill">[opção 2]</span>. Qual prefere?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente não quiser definir agora</span>
+              <div class="msg">
+                <p>Tudo bem, <span class="fill">[Nome]</span>. Deixo seu horário em aberto e te chamo <span class="fill">[dia]</span> para vermos a melhor data. Assim você não perde o lugar na agenda.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="card">
+            <div class="card-head"><span class="num">12</span><h3>Informações sobre serviços</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Explique o que está no material oficial: o que é, para quem serve, o que está incluso, quanto tempo dura, horários. <strong>Não</strong> prometa resultado, não dê orientação técnica e não compare com serviço de outro lugar. Dúvida técnica vai para o profissional responsável.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Claro, <span class="fill">[Nome]</span>! O <span class="fill">[nome do serviço]</span> funciona assim: <span class="fill">[explicação em uma frase]</span>. Está incluso <span class="fill">[o que acompanha]</span> e o atendimento acontece <span class="fill">[dias e horários]</span>. Quer que eu já reserve um horário para você conhecer?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se a dúvida for técnica</span>
+              <div class="msg">
+                <p>Ótima pergunta, <span class="fill">[Nome]</span>. Essa parte quem explica melhor é o profissional responsável, então vou encaminhar sua dúvida para ele te orientar corretamente. Assim que tiver o retorno, te passo por aqui.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="card">
+            <div class="card-head"><span class="num">13</span><h3>Reclamações</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Ouça até o fim, sem interromper e sem se defender. <strong>Não discuta, não assuma culpa da empresa e não critique colega ou setor.</strong> Demonstre que entendeu, registre com as palavras do cliente e encaminhe. Reclamação bem acolhida vira cliente fiel, reclamação mal acolhida vira avaliação negativa.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Sinto muito pelo transtorno, <span class="fill">[Nome]</span>, e agradeço por nos contar. Vou registrar tudo o que você relatou e encaminhar ao setor responsável para que verifiquem com atenção. Assim que tivermos uma posição, retornamos para você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente estiver alterado</span>
+              <div class="msg">
+                <p>Eu entendo como você está se sentindo, <span class="fill">[Nome]</span>, e sua reclamação está registrada com todos os detalhes. Vou acompanhar pessoalmente até você receber um retorno.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 14 -->
+          <article class="card">
+            <div class="card-head"><span class="num">14</span><h3>Solicitações em geral</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Toda solicitação precisa de <strong>três coisas</strong>: confirmação de que foi recebida, registro escrito e um encaminhamento com destino definido. Nunca responda apenas "ok" ou "vou ver", isso deixa o cliente sem saber o que esperar.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Entendi sua solicitação, <span class="fill">[Nome]</span>. Vou direcionar ao responsável e pedir que verifiquem para você. Já está registrada aqui e, assim que tiver a posição, retorno por este contato.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente pedir prazo</span>
+              <div class="msg">
+                <p>Assim que o setor responsável analisar, retornamos para você. Não vou te passar um prazo agora para não correr o risco de te dar uma informação incorreta, mas estou acompanhando e te aviso assim que tiver novidade.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15 -->
+          <article class="card">
+            <div class="card-head"><span class="num">15</span><h3>Dúvida que você não sabe responder</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Não saber é normal e não é problema. O problema é <strong>demonstrar insegurança ou inventar</strong>. Responda com firmeza usando uma das frases de encaminhamento, registre a dúvida e leve para o setor. Depois, anote a resposta para nunca mais precisar perguntar.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Para te passar uma informação correta, vou encaminhar sua solicitação ao setor responsável. Assim que possível, retornaremos para você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Justamente para não te passar nada incorreto, prefiro confirmar com quem tem a informação oficial, <span class="fill">[Nome]</span>. Já encaminhei e volto a falar com você assim que tiver a resposta.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 16 -->
+          <article class="card">
+            <div class="card-head"><span class="num">16</span><h3>Situações urgentes</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Urgência de verdade é: <strong>risco à saúde ou segurança de alguém dentro da unidade, ameaça de ação judicial ou órgão de defesa do consumidor, exposição pública negativa e problema que impede o cliente de ser atendido no mesmo dia</strong>. Nesses casos, acione a gerência imediatamente. O resto segue o fluxo normal, mesmo que o cliente chame de urgente.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Entendi a urgência, <span class="fill">[Nome]</span>. Já estou acionando o responsável agora para tratarmos com prioridade. Fico com você por aqui até termos uma solução.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se for urgência apenas na percepção do cliente</span>
+              <div class="msg">
+                <p>Entendo a importância, <span class="fill">[Nome]</span>. Registrei sua solicitação como prioridade e já encaminhei ao setor responsável. Assim que tiver o retorno, te aviso imediatamente.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 17 -->
+          <article class="card">
+            <div class="card-head"><span class="num">17</span><h3>Solicitações para a gerência</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Antes de chamar a gerente, faça o filtro da seção "Quando acionar a Jacqueline". Se o cliente pede para falar com ela, <strong>não negue e não prometa</strong>. Identifique o assunto primeiro, muitas vezes o caso se resolve sem envolver a gerência.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Claro, <span class="fill">[Nome]</span>. Para eu já encaminhar da forma certa e agilizar seu atendimento, me conta rapidinho qual é o assunto? Assim eu direciono para a pessoa certa e você não precisa repetir tudo de novo depois.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir em falar só com ela</span>
+              <div class="msg">
+                <p>Sem problema, <span class="fill">[Nome]</span>. Vou registrar sua solicitação e encaminhar diretamente à gerência. Assim que houver disponibilidade, entramos em contato com você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 18 -->
+          <article class="card">
+            <div class="card-head"><span class="num">18</span><h3>Lead interessado em contratar</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Lead é prioridade máxima e <strong>responder rápido vale mais do que responder perfeito</strong>. Nunca responda só com o valor. Acolha, entenda o objetivo, apresente a opção que faz sentido e conduza para o próximo passo, que é sempre <strong>uma visita ou um horário marcado</strong>. Registre todo lead, mesmo o que não fechou.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>, tudo bem? Que bom que você entrou em contato com a SKY! Me conta rapidinho o que você está buscando <span class="fill">[objetivo do cliente]</span>? Assim eu te indico a melhor opção e já reservo um horário para você conhecer a unidade sem compromisso.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o lead não responder</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! Passando aqui só para saber se você ainda tem interesse em conhecer a SKY. Consigo reservar um horário para <span class="fill">[opção 1]</span> ou <span class="fill">[opção 2]</span>, o que for melhor para você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 19 -->
+          <article class="card">
+            <div class="card-head"><span class="num">19</span><h3>Cliente aguardando retorno</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Todo caso encaminhado vira uma pendência <strong>sua</strong> até ser respondido. Confira a lista de pendências no início e no fim do dia. Se o setor não retornou, <strong>avise o cliente mesmo assim</strong>, silêncio é o que mais irrita quem está esperando.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão (retorno proativo)</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! Passando para te dar um retorno sobre sua solicitação. Ela está em análise com o setor responsável e continuo acompanhando por aqui. Assim que tiver a posição final, te aviso na hora.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Quando a resposta chegar</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! Já tenho o retorno do setor responsável: <span class="fill">[resposta oficial]</span>. Ficou alguma dúvida? Estou aqui para ajudar.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 20 -->
+          <article class="card">
+            <div class="card-head"><span class="num">20</span><h3>Cliente cobrando uma resposta</h3></div>
+            <div class="block">
+              <span class="label">O que a recepção deve fazer</span>
+              <p>Não se justifique, não culpe o setor e <strong>não diga que "estão enrolando"</strong>. Reconheça a espera, confirme que o caso está ativo e dê o próximo passo concreto. Depois, cobre o setor de verdade, não apenas para o cliente.</p>
+            </div>
+            <div class="block">
+              <span class="label">Resposta padrão</span>
+              <div class="msg">
+                <p>Você tem razão em cobrar, <span class="fill">[Nome]</span>, e peço desculpas pela espera. Sua solicitação está registrada e ativa, e vou reforçar agora mesmo com o setor responsável para priorizarem. Ainda hoje te dou uma posição, nem que seja para te dizer em que etapa está.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Se o cliente insistir</span>
+              <div class="msg">
+                <p>Entendo completamente, <span class="fill">[Nome]</span>. Já sinalizei seu caso como prioridade e estou acompanhando de perto. Não vou deixar sem retorno, pode contar comigo.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= NÃO SEI ================= -->
+      <section id="nao-sei">
+        <div class="sec-head">
+          <p class="eyebrow">Frases salva-vidas</p>
+          <h2>Quando não sei o que responder</h2>
+          <p>Decore estas quatro. Elas cobrem praticamente qualquer situação em que você travar. O importante não é a frase perfeita, é responder com segurança e não deixar o cliente no vazio.</p>
+        </div>
+
+        <div class="grid two">
+          <div class="msg">
+            <p>Entendo. Vou verificar essa informação com o setor responsável e, assim que possível, retornaremos para você.</p>
+            <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+          </div>
+          <div class="msg">
+            <p>Vou encaminhar sua solicitação para o setor responsável para que possam verificar e te orientar corretamente.</p>
+            <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+          </div>
+          <div class="msg">
+            <p>Entendi sua solicitação. Vou direcionar ao responsável e pedir que verifiquem para você.</p>
+            <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+          </div>
+          <div class="msg">
+            <p>Para te passar uma informação correta, vou encaminhar sua solicitação ao setor responsável.</p>
+            <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Como falar essas frases</h3></div>
+          <ul class="rules ok">
+            <li>Fale com naturalidade, sem pedir desculpa por não saber.</li>
+            <li>Não use "acho", "talvez", "não sei se", "deve ser". Essas palavras entregam insegurança.</li>
+            <li>Depois de encaminhar, sempre feche com o próximo passo: "assim que tiver retorno, te aviso por aqui".</li>
+            <li>Anote a resposta quando ela chegar. Da segunda vez, a dúvida já é sua resposta pronta.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= JACQUELINE ================= -->
+      <section id="jacqueline">
+        <div class="sec-head">
+          <p class="eyebrow">Filtro obrigatório</p>
+          <h2>Quando acionar a Jacqueline</h2>
+          <p>A gerente não é o primeiro recurso, é o último. Cada dúvida que chega nela sem filtro é tempo tirado do que só ela pode fazer. Antes de chamar, passe pelas cinco perguntas abaixo.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>As 5 perguntas antes de chamar</h3></div>
+          <ul class="rules ord">
+            <li>A dúvida já está contemplada neste manual?</li>
+            <li>Existe uma resposta padrão que eu posso usar agora?</li>
+            <li>O assunto pertence ao financeiro, ao comercial ou a outro setor?</li>
+            <li>É possível encaminhar a solicitação sem envolver a gerência?</li>
+            <li>O cliente realmente precisa falar diretamente com a gerente?</li>
+          </ul>
+          <div class="block">
+            <p><strong>Se a resposta for "sim" para qualquer uma das quatro primeiras, não acione a gerente.</strong> Resolva ou encaminhe ao setor correto.</p>
+          </div>
+        </div>
+
+        <div class="pull">
+          <p class="big">Se existe um procedimento definido, siga o procedimento. Se não souber, encaminhe ao setor responsável. A gerente deve ser acionada apenas quando realmente necessário.</p>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head"><h3>Aciona a gerência</h3></div>
+            <ul class="rules ok">
+              <li>Risco à saúde ou à segurança de alguém na unidade.</li>
+              <li>Ameaça de ação judicial, Procon ou exposição pública.</li>
+              <li>Cliente de alto valor ameaçando cancelar na hora.</li>
+              <li>Situação sem procedimento definido em nenhum lugar.</li>
+              <li>Conflito entre setores que travou a solução do cliente.</li>
+              <li>Decisão que envolve exceção de regra ou valor.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Não aciona a gerência</h3></div>
+            <ul class="rules">
+              <li>Dúvida sobre valor de plano, isso está na ficha da unidade.</li>
+              <li>Pedido de segunda via ou de comprovante.</li>
+              <li>Cliente perguntando horário, endereço ou serviço.</li>
+              <li>Cancelamento dentro da regra, é a recepção que conduz e assina o termo.</li>
+              <li>Pedido de negociação, vai para o financeiro.</li>
+              <li>Agendamento e remarcação, é função da recepção.</li>
+              <li>Reclamação já registrada e encaminhada.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Como acionar quando for necessário</h3></div>
+          <p>Nunca chegue com "a cliente está brava, fala com ela". Leve o caso pronto, em um único bloco:</p>
+          <div class="msg">
+            <p><strong>Cliente:</strong> <span class="fill">[nome e telefone]</span><br>
+            <strong>Assunto:</strong> <span class="fill">[cancelamento, cobrança, reclamação...]</span><br>
+            <strong>O que aconteceu:</strong> <span class="fill">[resumo em duas linhas]</span><br>
+            <strong>O que já fiz:</strong> <span class="fill">[registrei, encaminhei para X em tal dia]</span><br>
+            <strong>Por que precisa de você:</strong> <span class="fill">[motivo objetivo]</span></p>
+            <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NÃO FAZER ================= -->
+      <section id="nao-fazer">
+        <div class="sec-head">
+          <p class="eyebrow">Linha vermelha</p>
+          <h2>O que a recepcionista NÃO deve fazer</h2>
+          <p>Nenhum item desta lista tem exceção, nem quando o cliente é conhecido, nem quando parece óbvio.</p>
+        </div>
+        <div class="card">
+          <ul class="rules">
+            <li>Discutir com o cliente ou responder no mesmo tom.</li>
+            <li>Assumir culpa da empresa sem orientação de quem analisou o caso.</li>
+            <li>Prometer desconto, cortesia, isenção ou condição especial.</li>
+            <li>Prometer prazo que não foi confirmado por quem vai executar.</li>
+            <li>Informar procedimento que você não conhece de verdade.</li>
+            <li>Inventar resposta para resolver rápido e se livrar da conversa.</li>
+            <li>Passar informação interna: valores de custo, problemas de sistema, conflito entre setores, assunto de outro cliente, agenda ou vida pessoal da equipe.</li>
+            <li>Dizer ao cliente que "a gerente mandou" ou "a ordem veio de cima".</li>
+            <li>Encaminhar todo e qualquer problema direto para a Jacqueline sem passar pelo filtro.</li>
+            <li>Demonstrar insegurança, hesitar, dizer "não sei" ou deixar o cliente perceber que você está perdida.</li>
+            <li>Criticar colega, setor ou a própria empresa na frente do cliente.</li>
+            <li>Dar baixa em cancelamento sem o termo assinado, ou assinar o termo por outra pessoa.</li>
+            <li>Calcular ou informar valor de multa sem conferir no sistema.</li>
+            <li>Deixar uma solicitação sem registro ou um cliente sem retorno.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= EXEMPLOS ================= -->
+      <section id="exemplos">
+        <div class="sec-head">
+          <p class="eyebrow">Na prática</p>
+          <h2>Exemplos práticos</h2>
+          <p>Situações reais que chegam na recepção e a resposta correta para cada uma.</p>
+        </div>
+
+        <div class="grid two">
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Quero cancelar."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Entendi, [Nome]. Me confirma seu nome completo que eu já verifico qual é o seu plano e te passo as condições exatas. Posso perguntar o motivo, só para registrar? O cancelamento a gente finaliza aqui na unidade, com a assinatura do termo."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Por que estou sendo cobrado?"</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Obrigada por avisar, [Nome]. Vou registrar e encaminhar ao financeiro para verificarem essa cobrança. Se puder me enviar o print, ajuda a agilizar. Assim que tivermos a posição, retornamos para você."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Quero falar com o financeiro."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Claro, [Nome]. Me conta rapidinho qual é o assunto? Assim eu encaminho já com a informação completa e você não precisa explicar tudo de novo."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Preciso da segunda via."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Claro, [Nome]! Já estou providenciando. Confirma para mim seu nome completo e o CPF do cadastro? Assim que emitir, envio aqui por este contato."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Quero negociar minha dívida."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Obrigada por procurar a gente, [Nome]. Vou registrar seu interesse e encaminhar ao financeiro, que é quem analisa as condições para o seu caso. Assim que tiverem a proposta, retornamos."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Quero saber o valor."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Claro! Temos o SKY Recorrente por R$ 139,90 por mês, o Prime Mensal por R$ 159,90 e o Águia Anual em 12x de R$ 119,90. Todos com acesso livre a musculação, Sky Dance, Sky Cardio e Sky Box. Me conta o que você está buscando que eu te indico o que faz mais sentido?"</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Por que ainda não me responderam?"</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Você tem razão em cobrar, [Nome], desculpa pela espera. Sua solicitação está registrada e ativa, vou reforçar agora com o setor responsável e ainda hoje te dou uma posição."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Quero falar com a gerente."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Claro, [Nome]. Para eu já encaminhar da forma certa, me conta qual é o assunto? Assim direciono para a pessoa certa e agilizo seu atendimento."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Ninguém resolveu meu problema."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Sinto muito por isso, [Nome]. Vou retomar seu caso do início, registrar tudo novamente e sinalizar como prioridade ao setor responsável. A partir de agora eu acompanho pessoalmente até você ter uma resposta."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Preciso de uma informação que vocês não souberam me passar."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Entendo, [Nome]. Vou buscar essa informação diretamente com o setor responsável para você receber a orientação correta. Já registrei aqui e te retorno assim que tiver a resposta."</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Quero contratar o serviço."</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Que ótimo, [Nome]! Vou te explicar como funciona em dois minutos e já deixo tudo pronto. Prefere vir [opção 1] ou [opção 2] para conhecer a unidade e fechar aqui comigo?"</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dialog">
+              <div class="line cliente"><span class="who">Cliente</span><p>"Tenho interesse, como funciona?"</p></div>
+              <div class="line recep"><span class="who">Recepção</span><p>"Funciona assim, [Nome]: você escolhe o plano que combina com sua rotina, faz a matrícula aqui na unidade e já começa. Me conta qual é seu objetivo que eu te indico a melhor opção?"</p></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= LEADS ================= -->
+      <section id="leads">
+        <div class="sec-head">
+          <p class="eyebrow">Parte comercial</p>
+          <h2>Atendimento a leads</h2>
+          <p>Lead é quem ainda não é cliente. Aqui a recepção deixa de só informar e passa a conduzir. Três regras: responda rápido, faça uma pergunta antes de despejar informação e sempre proponha um próximo passo com data e hora.</p>
+        </div>
+
+        <div class="note">
+          <span class="label">Erro mais comum</span>
+          <p>Responder "R$ [valor]" e parar. O lead lê o preço fora de contexto, compara com outro lugar e some. Sempre acompanhe o valor de <strong>uma pergunta ou de um convite</strong>.</p>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="card-head"><h3>"Quanto custa?"</h3></div>
+            <div class="block">
+              <span class="label">Resposta</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>, tudo bem? Temos plano mensal a partir de R$ 139,90 e o Águia Anual, que é o mais econômico, em 12x de R$ 119,90. Em todos você tem acesso livre a musculação, Sky Dance, Sky Cardio e Sky Box, com avaliação física trimestral e treino personalizado. Me conta rapidinho: você quer focar mais em <span class="fill">[objetivo A]</span> ou <span class="fill">[objetivo B]</span>? Assim te indico exatamente o que vale mais a pena para você.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Por que funciona</span>
+              <p>Você responde de verdade (não foge da pergunta), mostra faixa em vez de um número solto e devolve uma pergunta que mantém a conversa viva.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>"Como funciona?"</h3></div>
+            <div class="block">
+              <span class="label">Resposta</span>
+              <div class="msg">
+                <p>Oi, <span class="fill">[Nome]</span>! É bem simples: você escolhe o plano que combina com sua rotina, faz a matrícula aqui na unidade e já começa no mesmo dia. Com qualquer plano você treina livre em musculação, Sky Dance, Sky Cardio e Sky Box, e ainda tem avaliação física trimestral e treino personalizado. Funcionamos <span class="fill">[dias e horários]</span> e ficamos <span class="fill">[endereço ou referência]</span>. Quer que eu reserve um horário para você conhecer a estrutura sem compromisso?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>"Quero contratar."</h3></div>
+            <div class="block">
+              <span class="label">Resposta</span>
+              <div class="msg">
+                <p>Que ótimo, <span class="fill">[Nome]</span>! Vou deixar tudo encaminhado para você. Para a matrícula preciso apenas de <span class="fill">[documentos necessários]</span>. Consigo te atender <span class="fill">[opção 1]</span> ou <span class="fill">[opção 2]</span>, qual fica melhor? Já reservo seu horário para você não pegar fila.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Importante</span>
+              <p>Nunca encerre com "então é só aparecer". Sempre saia da conversa com <strong>dia e hora marcados</strong> e registre o lead na agenda.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>"Vou pensar e depois retorno."</h3></div>
+            <div class="block">
+              <span class="label">Resposta</span>
+              <div class="msg">
+                <p>Claro, <span class="fill">[Nome]</span>, sem pressa nenhuma. Vou deixar suas informações separadas aqui. Posso te chamar <span class="fill">[dia da semana]</span> só para saber o que você decidiu? Se enquanto isso surgir qualquer dúvida, é só me chamar por aqui.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Por que funciona</span>
+              <p>Não pressiona, mas marca um retorno com data. Sem data combinada, o follow-up vira incômodo. Com data combinada, vira compromisso.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>"Estou comparando com outra empresa."</h3></div>
+            <div class="block">
+              <span class="label">Resposta</span>
+              <div class="msg">
+                <p>Faz muito bem, <span class="fill">[Nome]</span>, é importante comparar mesmo. O que costuma pesar na decisão de quem escolhe a SKYFIT é ter quatro modalidades inclusas no mesmo plano, musculação, Sky Dance, Sky Cardio e Sky Box, mais avaliação física trimestral, treino personalizado e acesso a todas as unidades da rede. Que tal vir conhecer antes de decidir? Marco um horário para você ver de perto e aí a comparação fica justa. Consigo <span class="fill">[opção 1]</span> ou <span class="fill">[opção 2]</span>.</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+            <div class="block">
+              <span class="label">Nunca faça</span>
+              <ul class="rules">
+                <li>Falar mal do concorrente.</li>
+                <li>Perguntar quanto o concorrente cobra para tentar cobrir.</li>
+                <li>Prometer desconto para ganhar a comparação.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>"Achei caro."</h3></div>
+            <div class="block">
+              <span class="label">Resposta</span>
+              <div class="msg">
+                <p>Entendo, <span class="fill">[Nome]</span>. No Águia Anual são 12x de R$ 119,90, o que dá menos de R$ 4 por dia, com acesso livre a quatro modalidades, avaliação física trimestral e treino personalizado inclusos. Se você preferir um plano mensal, tem o SKY Recorrente por R$ 139,90. Quer que eu te explique a diferença entre os dois?</p>
+                <div class="msg-foot"><button class="copy" type="button">Copiar</button></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= REGISTRO ================= -->
+      <section id="registro">
+        <div class="sec-head">
+          <p class="eyebrow">Rotina obrigatória</p>
+          <h2>Como registrar uma solicitação</h2>
+          <p>Registro malfeito é o que faz o cliente ter que repetir tudo de novo e é a maior causa de reclamação de atendimento. Toda solicitação encaminhada precisa destes seis campos.</p>
+        </div>
+        <div class="card">
+          <ul class="rules ord">
+            <li><strong>Nome completo</strong> do cliente, como está no cadastro.</li>
+            <li><strong>Telefone</strong> de contato usado na conversa.</li>
+            <li><strong>Assunto</strong> em uma palavra: cancelamento, cobrança, contrato, agenda, reclamação, lead.</li>
+            <li><strong>O que o cliente pediu</strong>, com as palavras dele, sem interpretar.</li>
+            <li><strong>Data e hora</strong> do atendimento.</li>
+            <li><strong>Para quem foi encaminhado</strong> e por qual canal.</li>
+          </ul>
+          <div class="block">
+            <p>No fim do expediente, revise a lista de pendências abertas. Qualquer caso com mais de <span class="fill">[prazo definido pela SKY]</span> sem retorno, cobre o setor e avise o cliente que ainda está em andamento.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BOLSO ================= -->
+      <section id="bolso">
+        <div class="sec-head">
+          <p class="eyebrow">Cola rápida</p>
+          <h2>Manual de bolso</h2>
+          <p>As 15 frases que resolvem quase tudo. Copie e cole no WhatsApp, trocando os colchetes.</p>
+        </div>
+
+        <div class="pocket">
+
+          <div class="msg"><p class="use">Encaminhamento geral</p><p>Entendo. Vou encaminhar sua solicitação para o setor responsável e, assim que possível, retornaremos para você.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Não sei a resposta</p><p>Para te passar uma informação correta, vou confirmar com o setor responsável e já te retorno.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Confirmar que recebeu</p><p>Entendi sua solicitação, [Nome]. Já registrei aqui e encaminhei ao responsável agora mesmo.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Cliente pedindo prazo</p><p>Assim que o setor responsável analisar, retornamos para você. Estou acompanhando e te aviso na hora em que tiver novidade.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Cliente insistindo</p><p>Eu entendo, [Nome]. Justamente para não te passar nada incorreto, quem confirma essa informação é o setor responsável. Já está encaminhado e acompanho até o retorno.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Reclamação</p><p>Sinto muito pelo transtorno, [Nome], e agradeço por nos contar. Vou registrar tudo e encaminhar ao setor responsável para verificarem com atenção.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Cliente cobrando resposta</p><p>Você tem razão em cobrar, [Nome], desculpa pela espera. Sua solicitação está ativa e vou reforçar agora com o setor responsável para priorizarem.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Retorno proativo</p><p>Oi, [Nome]! Passando para te atualizar: sua solicitação segue em análise com o setor responsável e continuo acompanhando por aqui.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Cliente quer falar com a gerente</p><p>Claro, [Nome]. Para eu encaminhar da forma certa e agilizar, me conta rapidinho qual é o assunto?</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Cancelamento</p><p>Entendi seu pedido, [Nome]. Me confirma seu nome completo que eu verifico seu plano e te passo as condições exatas. O cancelamento a gente finaliza aqui na unidade, com a assinatura do termo.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Negociação ou desconto</p><p>Vou registrar seu interesse e encaminhar ao setor financeiro, que é quem analisa as condições disponíveis para o seu caso.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Agendamento</p><p>Tenho [opção 1] ou [opção 2], qual fica melhor para você? Já deixo reservado.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Remarcação</p><p>Sem problema nenhum, [Nome]! Consigo remarcar para [opção 1] ou [opção 2]. Qual prefere?</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Lead perguntando preço</p><p>Temos mensal a partir de R$ 139,90 e o Águia Anual em 12x de R$ 119,90, todos com acesso livre a musculação, Sky Dance, Sky Cardio e Sky Box. Me conta o que você está buscando que eu te indico a melhor opção?</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+          <div class="msg"><p class="use">Lead pronto para fechar</p><p>Que ótimo, [Nome]! Consigo te atender [opção 1] ou [opção 2], qual fica melhor? Já reservo seu horário para você não pegar fila.</p><div class="msg-foot"><button class="copy" type="button">Copiar</button></div></div>
+
+        </div>
+      </section>
+
+      <!-- ================= FICHA ================= -->
+      <section id="ficha">
+        <div class="sec-head">
+          <p class="eyebrow">Preencher e manter atualizado</p>
+          <h2>Ficha da unidade</h2>
+          <p>Junto com a seção <a href="#planos">Planos e valores</a>, esta é a única fonte de informação oficial da recepção. Os campos em cinza já estão confirmados. Os que ainda estão em branco precisam ser preenchidos pela gerência, e até lá a resposta correta para eles é o encaminhamento ao setor responsável.</p>
+        </div>
+        <div class="card">
+          <div class="ficha">
+            <div class="row feito"><span>Unidade</span><p>SKYFIT Santa Isabel &middot; Instagram @skyfitsantaisabel</p></div>
+            <div class="row feito"><span>Planos e valores vigentes</span><p>SKY Recorrente R$ 139,90 por mês &middot; Águia Anual 12x R$ 119,90 (total R$ 1.438,80) &middot; Prime Mensal R$ 159,90 por mês</p></div>
+            <div class="row feito"><span>Incluso em todos os planos</span><p>Avaliação física trimestral, treino personalizado, aulas coletivas e acesso livre a todas as modalidades: musculação, Sky Dance, Sky Cardio e Sky Box</p></div>
+            <div class="row feito"><span>Acesso a todas as unidades da rede</span><p>Incluso no SKY Recorrente e no Prime Mensal</p></div>
+            <div class="row feito"><span>Forma de pagamento por plano</span><p>SKY Recorrente: cartão de crédito cadastrado, débito automático mensal &middot; Prime Mensal: paga como preferir, sem cadastrar cartão</p></div>
+            <div class="row feito"><span>Regra de cancelamento</span><p>SKY Recorrente: avisar 30 dias antes, sem multa, e o cliente treina durante esses 30 dias &middot; Águia Anual: multa de 20% sobre o período restante &middot; Prime Mensal: sem vínculo, sem aviso e sem multa</p></div>
+            <div class="row feito"><span>Transferência do período restante</span><p>No SKY Recorrente, os 30 dias que sobram podem ser transferidos para outra pessoa, desde que ela não seja aluna da SKY. Quem recebe deve ser registrado e trabalhado como lead</p></div>
+            <div class="row feito"><span>Termo de cancelamento</span><p>Assinado presencialmente, com a recepcionista que atendeu como responsável. Por e-mail apenas em caso excepcional</p></div>
+            <div class="row feito"><span>E-mail oficial da unidade</span><p>santaisabel@skyfitacademias.com.br</p></div>
+            <div class="row feito"><span>Diferenciais para usar com leads</span><p>Quatro modalidades inclusas no mesmo plano, avaliação física trimestral, treino personalizado e acesso a toda a rede SKYFIT</p></div>
+            <div class="row"><span>Endereço da unidade</span><p class="branco"></p></div>
+            <div class="row"><span>Horário de funcionamento</span><p class="branco"></p></div>
+            <div class="row"><span>Telefone e WhatsApp oficial</span><p class="branco"></p></div>
+            <div class="row"><span>Formas de pagamento aceitas</span><p class="branco"></p></div>
+            <div class="row"><span>Documentos para matrícula</span><p class="branco"></p></div>
+            <div class="row"><span>Contato do financeiro</span><p class="branco"></p></div>
+            <div class="row"><span>Contato do comercial</span><p class="branco"></p></div>
+            <div class="row"><span>Responsável por cancelamento e contrato</span><p class="branco"></p></div>
+            <div class="row"><span>Prazo padrão de retorno ao cliente</span><p class="branco"></p></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <p>Manual Comercial de Atendimento da Recepção · SKYFIT Santa Isabel · Documento interno de treinamento. Dúvidas sobre o conteúdo deste manual devem ser levadas à gerência.</p>
+</footer>
+
+<script>
+(function(){
+  // ---- copiar mensagens ----
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var box = btn.closest(".msg");
+      if(!box) return;
+      var clone = box.cloneNode(true);
+      var foot = clone.querySelector(".msg-foot");
+      if(foot) foot.remove();
+      var use = clone.querySelector(".use");
+      if(use) use.remove();
+      var texto = clone.innerText.replace(/\n{3,}/g,"\n\n").trim();
+
+      var ok = function(){
+        var antigo = btn.textContent;
+        btn.textContent = "Copiado";
+        btn.classList.add("done");
+        setTimeout(function(){ btn.textContent = antigo; btn.classList.remove("done"); }, 1600);
+      };
+      var fallback = function(){
+        var ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.setAttribute("readonly","");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var feito = false;
+        try { feito = document.execCommand("copy"); } catch(e){ feito = false; }
+        document.body.removeChild(ta);
+        if(feito){ ok(); }
+        else {
+          var sel = window.getSelection();
+          var r = document.createRange();
+          r.selectNodeContents(box);
+          sel.removeAllRanges();
+          sel.addRange(r);
+          btn.textContent = "Ctrl+C";
+          setTimeout(function(){ btn.textContent = "Copiar"; }, 2200);
+        }
+      };
+
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(texto).then(ok).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
+  // ---- busca ----
+  var input = document.getElementById("busca");
+  var aviso = document.getElementById("semResultado");
+  var secoes = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("main .card, main .grid > .msg, main .pocket > .msg"));
+
+  var normaliza = function(s){
+    return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  };
+  cards.forEach(function(c){ c.dataset.busca = normaliza(c.innerText); });
+  secoes.forEach(function(s){ s.dataset.busca = normaliza(s.innerText); });
+
+  input.addEventListener("input", function(){
+    var termo = normaliza(input.value.trim());
+    if(termo.length < 2){
+      document.body.classList.remove("filtering");
+      cards.forEach(function(c){ c.hidden = false; });
+      secoes.forEach(function(s){ s.hidden = false; });
+      aviso.classList.remove("show");
+      return;
+    }
+    document.body.classList.add("filtering");
+    var achou = false;
+    secoes.forEach(function(sec){
+      var cardsDaSecao = Array.prototype.slice.call(sec.querySelectorAll(".card"));
+      var visiveis = 0;
+      if(cardsDaSecao.length){
+        cardsDaSecao.forEach(function(c){
+          var bate = c.dataset.busca.indexOf(termo) !== -1;
+          c.hidden = !bate;
+          if(bate) visiveis++;
+        });
+        sec.hidden = visiveis === 0;
+      } else {
+        sec.hidden = sec.dataset.busca.indexOf(termo) === -1;
+        visiveis = sec.hidden ? 0 : 1;
+      }
+      if(visiveis > 0) achou = true;
+    });
+    aviso.classList.toggle("show", !achou);
+  });
+})();
+</script>
+
+</body>
+</html>
